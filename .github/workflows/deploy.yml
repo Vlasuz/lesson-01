@@ -1,0 +1,22 @@
+name: Musicfun Deploy
+
+on: 
+    push:
+        branches: [main]
+
+
+jobs: 
+    deploy: 
+        runs-on: ubuntu-latest
+        
+        steps: 
+            - uses: actions/checkout@v4 # git clone
+            - uses: actions/setup-node@v4 # setup node
+                with: 
+                    node-version: 20
+            - run: npm install # install dependencies
+            - run: npm run build # build project
+            - uses: actions/upload-pages-artifact@v3 # upload build artifacts
+                with:
+                    path: dist
+            - uses: actions/deploy-pages@v1 # deploy to GitHub Pages
