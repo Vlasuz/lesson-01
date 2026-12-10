@@ -4,6 +4,8 @@ on:
     push:
         branches: [main]
 
+permissions:
+  contents: read
 
 jobs: 
     deploy: 
@@ -24,4 +26,4 @@ jobs:
             - uses: actions/upload-pages-artifact@v3 # upload build artifacts
               with:
                 path: dist
-            - uses: actions/deploy-pages@v1 # deploy to GitHub Pages
+            - uses: actions/deploy-pages@v4 # deploy to GitHub Pages
