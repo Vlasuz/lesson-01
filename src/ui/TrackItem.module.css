@@ -1,0 +1,10 @@
+.track {
+    border: 1px solid #435;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.track.selected {
+    border: 1px solid #f93;
+}
