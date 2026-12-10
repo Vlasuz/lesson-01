@@ -7,16 +7,23 @@ export type TrackDetailsResource = {
 };
 
 type GetTrackDetailsOutput = {
- data: TrackDetailsResource 
-}
+  data: TrackDetailsResource;
+};
+
+const prepareHeaders = () => {
+  const apiKey = import.meta.env.VITE_API_KEY;
+  if (!apiKey) return undefined;
+
+  return {
+    "api-key": apiKey,
+  };
+};
 
 export const getTrack = (trackId: string) => {
   const promise: Promise<GetTrackDetailsOutput> = fetch(
     "https://musicfun.it-incubator.app/api/1.0/playlists/tracks/" + trackId,
     {
-      headers: {
-        "api-key": "1dbc90d0-f1bd-401b-961b-ece3cde74a81",
-      },
+      headers: prepareHeaders(),
     },
   ).then((res) => res.json());
 
@@ -38,15 +45,16 @@ export type TrackListItemResource = {
 };
 
 type GetTrackListOutput = {
-    data: Array<TrackListItemResource>
-}
+  data: Array<TrackListItemResource>;
+};
 
 export const getTracks = () => {
-  const promise: Promise<GetTrackListOutput> = fetch("https://musicfun.it-incubator.app/api/1.0/playlists/tracks", {
-    headers: {
-      "api-key": "1dbc90d0-f1bd-401b-961b-ece3cde74a81",
+  const promise: Promise<GetTrackListOutput> = fetch(
+    "https://musicfun.it-incubator.app/api/1.0/playlists/tracks",
+    {
+      headers: prepareHeaders(),
     },
-  }).then((res) => res.json());
+  ).then((res) => res.json());
 
   return promise;
 };
